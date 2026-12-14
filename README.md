@@ -10,8 +10,8 @@
 - **零侵入 & 可逆**：仅在 Socket 层透明代理，非桥接请求原样流式透传至官方 `trim-music`；退出、崩溃或卸载自动回滚；同一二进制通过 `mubridge-restore` 软链即提供零依赖独立应急还原命令。
 - **双模单进程共享状态**：`supervisor` 专注 `SO_PEERCRED` + `/proc/<pid>/exe` + `renameat2(RENAME_NOREPLACE)` 原子接管与退出必还原；`worker` 在同一 Tokio 运行时内同时监听代理 UDS 与飞牛桌面管理网关 UDS（`0600` in `0700` dir）。
 - **完整功能覆盖**：
-  - 三模式数据源：`lemon`（默认） / `standalone`（内置 `lx_builtin` 开箱搜播及 QQ 音乐、网易云、酷我、酷狗、咪咕的在线榜单与推荐 + 自定义 LX `.js` 音源多源自动降级；亦兼容 `netease_api` / `lxserver` / `http_json`） / `hybrid`（Lemon 优先自动回落）；
-  - 纯 Rust 内嵌 QuickJS 沙盒：支持多文件 `.js` / 多行 URL 批量导入（上限 50 源）、2D/1D 拖拽排序与键盘微调、启停与连通测试，全量检测支持后台执行及恢复进度；
+  - 三模式数据源：`lemon`（默认，支持播放期本地曲库严格匹配优先播放与 10w+ 曲库流式全量同步，命中播本地无损、未命中或失败无缝回退在线取链） / `standalone`（内置 `lx_builtin` 开箱搜播及 QQ 音乐、网易云、酷我、酷狗、咪咕的在线榜单与推荐 + 自定义 LX `.js` 音源多源自动降级；亦兼容 `netease_api` / `lxserver` / `http_json`） / `hybrid`（Lemon 优先自动回落）；
+  - 纯 Rust 内嵌 QuickJS 沙盒：支持多文件 `.js` / 多行 URL 批量导入（上限 50 源）、2D/1D 拖拽排序与键盘微调、启停、按源分平台开关（按钮锚定浮层）与连通测试，全量检测支持后台执行、恢复进度及分阶段耗时/超时细粒度诊断；
   - 暗黑模式与向导式管理面、四条腿搜索、全平台并发均衡发现、加密音频容器自动穿透换源、SQLite WAL 收藏/播放历史及分平台冷处理。
 - **安全基线**：
   - 推荐使用最小权限 Lemon 普通账号（`role=user`）；
@@ -26,13 +26,13 @@
 sha256sum -c SHA256SUMS
 ```
 
-当前最新版本：**`v0.4.7`**
-- 安装包：`mubridge-0.4.7-x86_64.fpk`（`5,171,658` B）
-- SHA256：`56cacfe0e498c515b042cd496000e2eeb1e4ee1576dc80254b3f00231bf0614d`
+当前最新版本：**`v0.5.0`**
+- 安装包：`mubridge-0.5.0-x86_64.fpk`（`5,370,189` B）
+- SHA256：`ffdc8cc63b0938fe792210c0a6de339401e1f63dd880cf8b12389774ea7b547b`
 
 ## 安装与使用（fnOS 应用中心）
 
-1. 在飞牛 NAS（fnOS `x86_64`）应用中心选择「手动安装」，上传 `mubridge-0.4.7-x86_64.fpk`；
+1. 在飞牛 NAS（fnOS `x86_64`）应用中心选择「手动安装」，上传 `mubridge-0.5.0-x86_64.fpk`；
 2. 若当前已运行其他第三方音乐接管插件（例如 `fnmusic-hub`），请先在应用中心**停用**该冲突插件并确认 `/run/trim_music.socket` 已恢复为官方 `trim-music` 直连，再启动 `Mubridge`（`Mubridge` 遇到第三方接管会主动拒绝覆盖并以退出码 `2` 报错，绝不破坏已有环境）；
 3. 启动后，由飞牛桌面管理员打开桌面上的 **Mubridge** 应用图标，填入 Lemon Music 地址（如 `http://127.0.0.1:7983/api`）与最小权限普通账号（`role=user`），点击「测试连接」并保存即可生效。也可选择独立运行，启用对应平台的 LX 音源后，无需外部 API 即可浏览该平台的榜单与推荐；
 4. 升级或停用时会自动将 `/run/trim_music.socket` 原子还原为官方直连，`/var/apps/mubridge/var` 内的用户配置与 `0600 secrets.json` 完整保留。

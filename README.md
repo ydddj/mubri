@@ -13,6 +13,7 @@
   - **三模式飞牛本地优先 + 多源协同**：`standalone`（飞牛本地优先 → 内置 `lx_builtin` / 自定义 LX `.js` 音源在线兜底，亦兼容 `netease_api` / `lxserver` / `http_json`） / `lemon`（默认，飞牛本地优先 → Lemon 本地曲库兜底 → 在线音源） / `hybrid`（飞牛本地优先 → Lemon 本地兜底 → 双源自动回落）；代理层按用户 `Cookie` 严格隔离缓存，支持纯歌名清洗、飞牛云刮削连字符副标题/OST 清洗、受控 DJ/Remix 署名歌手匹配、繁简归一、单字 CJK 艺人精确匹配与纯符号标题隔离索引、ISRC/版本词防串台、无损高解析择优，以及非零 `Range` 续传承载端/音质/资源指纹锁定与 CAS 并发防混拼；
   - 纯 Rust 内嵌 QuickJS 沙盒：支持多文件 `.js` / 多行 URL 批量导入（上限 50 源）、2D/1D 拖拽排序与键盘微调、启停、按源分平台开关（按钮锚定浮层）与连通测试，多源首播按候选数动态时间片防饿死，支持管理页一键导出 `.js` 音源，全量检测支持后台执行、恢复进度、慢源预警及失败分阶段耗时诊断；
   - 暗黑模式与向导式管理面、四条腿搜索、全平台并发均衡发现、加密音频容器自动穿透换源、SQLite WAL 收藏（超限自动淘汰同步解绑 pin + 启动期双向对账）/ 播放历史及分平台冷处理。
+  - **应用内安全一键更新 & 连接测试弹窗（`v0.8.0` 新增）**：管理页支持自动识别 `x86_64` / `aarch64` 架构检查最新 GitHub Release、可选加速镜像（严格 SSRF 校验）、内置 Ed25519 多公钥轮换表强制验签 `SHA256SUMS.sig` 与 `.fpk` 完整性、脱离进程事务化升级与失败自动回滚；连接测试结果改为结构化弹窗展示并移除顶部持久横幅。
 - **安全基线**：
   - 推荐使用最小权限 Lemon 普通账号（`role=user`）；
   - 凭据独立落 `0600 secrets.json`（`flock` 原子写入），全链路脱敏；
@@ -20,15 +21,18 @@
 
 ## 下载与校验
 
-前往 [Releases](https://github.com/ydddj/mubri/releases/latest) 按飞牛 NAS 架构下载对应安装包与 `SHA256SUMS`：
+前往 [Releases](https://github.com/ydddj/mubri/releases/latest) 按飞牛 NAS 架构下载对应安装包、`SHA256SUMS` 与 Ed25519 签名文件 `SHA256SUMS.sig`：
 
 ```bash
 sha256sum -c SHA256SUMS
 ```
 
-当前最新版本：**`v0.7.2`**
-- **x86_64**：`mubri-0.7.2-x86_64.fpk`（`5,331,920` B，SHA256：`e2ca8ab99157d9027a83395f9e614b98fe3d178d46621262dea3e974587cbcf4`）
-- **ARM64（aarch64）**：`mubri-0.7.2-arm64.fpk`（`5,010,183` B，SHA256：`a547d5333cf8c537ecaaadf6868962664c7aa39c8b84277f5bd01dd6a699cfdb`）
+- **离线发布签名公钥（`mubri-release-2026-01`，Ed25519 Raw 32B Base64）**：`6zt1dM9Dh88xolkzWYSiGPyGtL5ISh1rMe64iIONIDw=`
+- 从 `v0.8.0` 起，飞牛 NAS 上已安装的 Mubri 管理页已内置应用内一键检查与升级能力，将自动强制验签 `SHA256SUMS.sig` 与 `.fpk` 哈希后再安全升级。
+
+当前最新版本：**`v0.8.0`**
+- **x86_64**：`mubri-0.8.0-x86_64.fpk`（`5,539,967` B，SHA256：`7c409e8940c0433941a97aa5d61c1c9835299d974c2b5da358f7c2977ae7d3ff`）
+- **ARM64（aarch64）**：`mubri-0.8.0-arm64.fpk`（`5,217,813` B，SHA256：`e181809b6b717201a7d65513f10cc01278755c65be02ab42e2414b9708f99518`）
 
 > 注：ARM64 安装包已通过交叉编译与静态/ELF/Manifest 验包；如在真实 ARM64 飞牛设备上遇到架构适配问题欢迎反馈。
 

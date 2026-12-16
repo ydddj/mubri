@@ -10,7 +10,7 @@
 - **零侵入 & 可逆 & 自愈**：仅在 Socket 层透明代理，非桥接请求原样流式透传至官方 `trim-music`；退出、崩溃或卸载自动回滚；FPK 后台模式下当官方 `trim.music` 重启/升级时，`mubri supervisor` 支持受控指数退避自愈重接；同一二进制通过 `mubri-restore` 软链（兼容 `mubridge-restore`）即提供零依赖独立应急还原命令。
 - **双模单进程共享状态**：`mubri supervisor` 专注 `SO_PEERCRED` + `/proc/<pid>/exe` + `renameat2(RENAME_NOREPLACE)` 原子接管、旧版 `Mubridge` 冲突防呆、官方重启自愈与退出必还原；`mubri worker` 在同一 Tokio 运行时内同时监听代理 UDS 与飞牛桌面管理网关 UDS（`0600` in `0700` dir）。
 - **完整功能覆盖**：
-  - **三模式飞牛本地优先 + 多源协同**：`standalone`（飞牛本地优先 → 内置 `lx_builtin` / 自定义 LX `.js` 音源在线兜底，亦兼容 `netease_api` / `lxserver` / `http_json`） / `lemon`（默认，飞牛本地优先 → Lemon 本地曲库兜底 → 在线音源） / `hybrid`（飞牛本地优先 → Lemon 本地兜底 → 双源自动回落）；代理层按用户 `Cookie` 严格隔离缓存，支持纯歌名清洗、飞牛云刮削连字符副标题/OST 清洗、受控 DJ/Remix 署名歌手匹配、繁简归一、ISRC/版本词防串台、无损高解析择优，以及非零 `Range` 续传承载端/音质/资源指纹锁定与 CAS 并发防混拼；
+  - **三模式飞牛本地优先 + 多源协同**：`standalone`（飞牛本地优先 → 内置 `lx_builtin` / 自定义 LX `.js` 音源在线兜底，亦兼容 `netease_api` / `lxserver` / `http_json`） / `lemon`（默认，飞牛本地优先 → Lemon 本地曲库兜底 → 在线音源） / `hybrid`（飞牛本地优先 → Lemon 本地兜底 → 双源自动回落）；代理层按用户 `Cookie` 严格隔离缓存，支持纯歌名清洗、飞牛云刮削连字符副标题/OST 清洗、受控 DJ/Remix 署名歌手匹配、繁简归一、单字 CJK 艺人精确匹配与纯符号标题隔离索引、ISRC/版本词防串台、无损高解析择优，以及非零 `Range` 续传承载端/音质/资源指纹锁定与 CAS 并发防混拼；
   - 纯 Rust 内嵌 QuickJS 沙盒：支持多文件 `.js` / 多行 URL 批量导入（上限 50 源）、2D/1D 拖拽排序与键盘微调、启停、按源分平台开关（按钮锚定浮层）与连通测试，多源首播按候选数动态时间片防饿死，支持管理页一键导出 `.js` 音源，全量检测支持后台执行、恢复进度、慢源预警及失败分阶段耗时诊断；
   - 暗黑模式与向导式管理面、四条腿搜索、全平台并发均衡发现、加密音频容器自动穿透换源、SQLite WAL 收藏（超限自动淘汰同步解绑 pin + 启动期双向对账）/ 播放历史及分平台冷处理。
 - **安全基线**：
@@ -26,9 +26,9 @@
 sha256sum -c SHA256SUMS
 ```
 
-当前最新版本：**`v0.7.1`**
-- **x86_64**：`mubri-0.7.1-x86_64.fpk`（`5,326,441` B，SHA256：`9621c4d58006886b0fb84cc1d573d64a2ac7403b9ae221d3b337c1e51223949c`）
-- **ARM64（aarch64）**：`mubri-0.7.1-arm64.fpk`（`5,006,356` B，SHA256：`2f5cafb64d4c92d0175111965c9984670b19002f2d300bb5e62be7e2e21f009a`）
+当前最新版本：**`v0.7.2`**
+- **x86_64**：`mubri-0.7.2-x86_64.fpk`（`5,331,920` B，SHA256：`e2ca8ab99157d9027a83395f9e614b98fe3d178d46621262dea3e974587cbcf4`）
+- **ARM64（aarch64）**：`mubri-0.7.2-arm64.fpk`（`5,010,183` B，SHA256：`a547d5333cf8c537ecaaadf6868962664c7aa39c8b84277f5bd01dd6a699cfdb`）
 
 > 注：ARM64 安装包已通过交叉编译与静态/ELF/Manifest 验包；如在真实 ARM64 飞牛设备上遇到架构适配问题欢迎反馈。
 
